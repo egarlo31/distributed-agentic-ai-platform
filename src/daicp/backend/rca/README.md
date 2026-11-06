@@ -63,7 +63,7 @@ are never loaded into this workflow.
 From the repository root with Python 3.12 or later:
 
 ```bash
-PYTHONPATH=src python -m unittest discover -s tests -p test_pipeline.py -v
+PYTHONPATH=src python -m unittest discover -s tests -p test_ollama_client.py -v
 python -m pytest tests
 lint-imports --no-cache
 ```

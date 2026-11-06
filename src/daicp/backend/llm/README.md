@@ -1,22 +1,32 @@
-# LLM Provider
+# LLM Client
 
-`LLMProvider` defines `generate(prompt, system, schema) -> str`. `OllamaProvider`
-implements it through `POST /api/generate` with a non-streaming response, JSON schema,
-zero temperature, a timeout, and a generation limit. Importing or constructing the
-adapter does not download models or start services.
+`OllamaClient` provides the interface for local model inference via the Ollama API (`[http://127.0.0.1:11434](http://127.0.0.1:11434)`).
+
+## Basic Usage
 
 ```python
-from daicp.backend.llm import OllamaProvider
-provider = OllamaProvider(model="qwen3:8b", host="http://localhost:11434", timeout=120)
+from daicp.backend.llm.ollama_client import OllamaClient
+
+client = OllamaClient()
+response = client.generate(prompt="Respond with only the word: OK")
+
+# Access the generated text from the Ollama response object
+print(response.response)
+
 ```
 
-Ollama must be running and the model installed before incident analysis. Transport
-or server errors, missing generated text, and truncated generations raise
-`LLMProviderError`. Failed generations are not retried automatically. RCA validates
-the generated structure and citation IDs; this does not establish factual correctness.
+## Configuration & Validation
 
-`Ollama_Client(model).response(prompt)` retains the previous class name and entry
-point. It now returns the Ollama HTTP response as a dictionary, with generated text
-in `response`. New consumers should use `LLMProvider.generate`.
+* **Default Model:** `qwen3:4b`.
+* **Timeout:** `120` seconds.
+* **Model Validation:** When loading or instantiating `OllamaClient`, `LLMValidator` automatically checks if the model is installed locally. If missing, it initiates a download via `client.pull()`.
+* **System Prompts:** System prompts are decrypted directly into memory using `PromptLoader().decrypt()`.
 
-HTTP contract reference: [Ollama Generate](https://docs.ollama.com/api/generate).
+## Error Handling
+
+Ollama must be running locally (`127.0.0.1:11434`).
+
+* Transport errors, timeouts, or API failures raise `ollama.ResponseError` exceptions.
+* If automatic model installation fails during validation, `LLMValidator` raises a `RuntimeError`.
+
+HTTP Contract Reference: [Ollama Generate API](https://docs.ollama.com/api/generate).

@@ -33,7 +33,7 @@ lint-imports --no-cache
 To run only the complete controlled RAG integration test:
 
 ```bash
-python -m pytest tests/test_pipeline.py::PipelineTests::test_end_to_end_index_retrieval_provider_and_validated_rca -v
+python -m pytest tests/test_ollama_client.py::PipelineTests::test_end_to_end_index_retrieval_provider_and_validated_rca -v
 ```
 
 This test builds a knowledge index, retrieves a matching chunk,

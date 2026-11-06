@@ -129,3 +129,9 @@ Thumbs.db
 *.bak
 *.swp
 *~
+
+# Private cryptographic material
+/.secrets/
+
+# Unencrypted system prompt
+/src/daicp/backend/prompts/system.txt

@@ -54,7 +54,7 @@ python -m pytest tests
 lint-imports --no-cache
 ```
 
-`tests/test_pipeline.py` uses controlled providers to verify the workflow without
+`tests/test_ollama_client.py` uses controlled providers to verify the workflow without
 real models, including label leakage, persistence, abstention, and citations.
 `tests/test_validators.py` retains input-validation tests. The architecture contract
 prevents backend imports of offline processing. Generated hypotheses require review:
