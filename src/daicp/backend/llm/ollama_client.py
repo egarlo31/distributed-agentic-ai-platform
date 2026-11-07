@@ -28,5 +28,8 @@ class OllamaEngine:
         return self.__default_model
 
     def generate(self, prompt: str):
-        response = self.__client.generate(model=self.__default_model, prompt=prompt)
+        response = self.__client.generate(
+            model=self.__default_model,
+            prompt=prompt,
+            system=self.__system)
         return response
